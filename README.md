@@ -11,7 +11,7 @@ Shelfcheck is a local-only CLI skill that screens marketplace SKU spreadsheets f
 > [!IMPORTANT]
 > Shelfcheck performs **pre-checks**, not certification.
 
-**Contents:** [Quick Start](#quick-start) · [Workflow](#workflow) · [Commands](#commands) · [Rules & Safety](#rules--safety) · [Testing](#testing) · [Project Structure](#project-structure)
+**Contents:** [Quick Start](#quick-start) · [Workflow](#workflow) · [Commands](#commands) · [Testing](#testing) · [Project Structure](#project-structure)
 
 ## Quick Start
 
@@ -150,7 +150,7 @@ Shelfcheck 是一个命令行 Skill，用于对电商 SKU 表格做禁词筛查�
 > [!IMPORTANT]
 > Shelfcheck 做的是**预处理检查**，不是合规认证。
 
-**目录：** [快速开始](#快速开始) · [工作流](#工作流) · [命令](#命令) · [规则与安全](#规则与安全) · [测试](#测试) · [项目结构](#项目结构)
+**目录：** [快速开始](#快速开始) · [工作流](#工作流) · [命令](#命令) · [测试](#测试) · [项目结构](#项目结构)
 
 ## 快速开始
 
