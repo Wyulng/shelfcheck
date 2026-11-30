@@ -1,0 +1,26 @@
+{
+  "rows": [
+    {
+      "index": 1,
+      "action": "approve",
+      "title": "Wasserdichte leichte Wanderschuhe Herren atmungsaktive Trail Sneaker Mesh waterproof lightweight outdoor Trekking",
+      "tags": [
+        "wasserdichte wanderschuhe herren",
+        "leichte trail sneaker",
+        "atmungsaktive outdoor schuhe",
+        "trekking schuhe",
+        "wanderhalbschuhe",
+        "mesh",
+        "herren"
+      ],
+      "review_ack": true,
+      "listing": {
+        "product_type": "other",
+        "lucid_packaging_registration_number": "DE1234567890123",
+        "responsible_person": "ACME GmbH, Musterstrasse 1, Berlin",
+        "batch_traceability": "LOT-A1",
+        "hs_code": "620342"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "action": "confirm",
+  "threshold": 70,
+  "max_retries": 2,
+  "auto_queue": true,
+  "export_format": "xlsx"
+}
