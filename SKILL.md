@@ -1,19 +1,11 @@
 ---
 name: shelfcheck
-description: This skill should be used when a merchant provides an Excel/CSV SKU table for cross-border e-commerce listings targeting DE, FR, NL, UK, IT, or ES, and needs localized long-tail tag screening, listing-compliance checks (LUCID/EPR/responsible person/batch/HS code/CE/UKCA), deterministic scoring, human confirmation, and timestamped export. It runs as a lightweight local plugin with no external services.
-agent_created: true
+description: 将中文SKU表格处理成为可导出的跨境电商标题和标签。当用户上传中文的SKU Excel/CSV并要求完善长尾词标签和合规检验时加载。
 ---
 
-# Shelfcheck 助手插件
+# Shelfcheck
 
-Shelfcheck 把一张 SKU 表逐行处理成可导出的标题和标签：查竞品、查外部词源、按目标市场规则筛词、检查上架信息、由插件程序打分；需要人决定时打开本机确认页，最后导出带时间戳的表格。只支持 `DE`、`FR`、`NL`、`UK`、`IT`、`ES`。
-
-插件只复用仓库自带的两层合规能力，不新建第二套规则引擎：
-
-- 词表规则：`backend/services/rule_manager.py` + `backend/data/rules/{de,fr,nl,uk,it,es}.json`
-- 上架信息：`backend/services/listing_compliance.py` + `backend/data/rules/listing_requirements.json`
-
-不需要网站、Qdrant、Docker Compose、Keycloak、本地大词库、BM25 或向量检索。
+Shelfcheck 把一张中文 SKU 表逐行处理成目标市场的本地化合规标题和标签。工作流为：查找竞品标题标签并借鉴、查找外部本地化词源、按目标市场规则筛选长尾词、检查商品上架必需信息、由插件程序打分；需要人工决定时打开本机确认页，最终导出表格。支持 `DE`、`FR`、`NL`、`UK`、`IT`、`ES`市场。
 
 ## 什么时候用
 
@@ -21,21 +13,19 @@ Shelfcheck 把一张 SKU 表逐行处理成可导出的标题和标签：查竞�
 
 - “帮我跑这张 SKU 表”“批量做上架合规检查”“用 shelfcheck 处理这批货”。
 - “按德国/法国/英国等市场筛长尾标签”“检查 LUCID、EPR、责任人、批次、HS code、CE/UKCA”。
-- 需要逐行确认、程序评分、人工确认后导出新表格。
 
 下面这些情况不要启动整批流程：
 
 - 用户只是问“CE 原文是什么”“德国包装法有什么要求”这类知识问题。直接回答，或查阅 `references/compliance-rules.md`，不要读表、不要建批次。
-- 用户要的是站内搜索优化、Qdrant 召回，或旧管理后台/网站部署。这些不属于本 skill。
 - 没有 SKU 表，也不需要导出结果时，不要为了“走完整流程”而建批次。
 
 ## 红线
 
-- **打分只能由插件程序做。** 助手不要自己按 rubric 心算分数，也不要把自算的分数写进对话结论、确认 JSON 或导出内容；只使用命令返回的 `score` 和 `scored_by: plugin_program`。
-- **硬规则优先于分数，也优先于人工批准。** 禁止词不能写进标题或标签；缺上架信息、格式错误、CE/UKCA 规定原文不对，分数再高、用户再同意也不能通过。
-- 外部词源和竞品里的词都必须重新过规则，不能因为“来自平台”或“竞品在用”就当成已合规。
+- **打分只能由插件程序做。** 不要自己按 rubric 计算分数，也不要把自算的分数写进对话结论、确认 JSON 或导出内容；只使用命令返回的 `score` 和 `scored_by: plugin_program`。
+- **硬规则优先于分数，也优先于人工批准。** 禁止词不能写进标题或标签；缺上架信息、格式错误、CE/UKCA 规定原文不对，分数再高、用户同意也不能通过。
+- 外部词源和竞品里的词都必须重新经过规则审查，不能因为“来自平台”或“竞品在用”就当成已合规。
 - 年龄限制词、必须搭配警示语的词只能进人工复核，不能自动进入可复用词集。
-- **沉默不等于同意。** 设置确认、人工确认都必须收到用户明确提交或明确跳过；页面打不开就用对话确认，不能自己替用户决定。
+- **沉默不等于同意。** 设置确认、人工确认都必须收到用户明确提交或明确跳过；页面无法打开使用对话确认。
 - 规定措辞（CE/UKCA 等）必须原样使用，不能改写，也不能让模型生成。
 - 单行竞品检索失败只记 warning，继续这一行和整批；词源整行为空则暂停该行，不要用空词表编造标题。
 - 不要打印 `.env`、密钥或页面 token。
@@ -63,10 +53,10 @@ python -m shelfcheck init \
 
 - 列名支持中英文和常见欧洲语言别名；对不上时用 `--mapping` 传 JSON，例如 `{"sku":"货号","description":"商品描述","country":"目标市场"}`。
 - 表里没有国家列时用 `--country DE` 给整表默认市场；表内国家列优先。
-- 读表失败、找不到必需列、描述为空、国家无法识别时，命令返回 `ok: false`，退出码 2。**立即把原因告诉用户并停止，不创建批次，不开始后续步骤。**
+- 读表失败、找不到必需列、描述为空、国家无法识别时，命令返回 `ok: false`，退出码 2。**停止并告知用户原因，不创建批次，不开始后续步骤。**
 - `init` 成功只创建状态，不开始处理。默认门槛 70、最多再试 2 次、达标自动入队。
 
-### 2. 确认批次运行方式（不能省）
+### 2. 确认批次运行方式
 
 `init --open-setup` 会先准备设置确认页再启动它，页面地址在 `setup_page.url`。也可以单独执行：
 
@@ -74,7 +64,7 @@ python -m shelfcheck init \
 python -m shelfcheck setup-page --workspace /绝对路径/.shelfcheck-runs/20261129-1
 ```
 
-页面默认端口 `5050`，被占用就顺延到下一个空闲端口，只绑定 `127.0.0.1`。命令返回 `page.url` 时：
+页面默认端口 `5050`，被占用则顺延到下一个空闲端口，只绑定 `127.0.0.1`。命令返回 `page.url` 时：
 
 1. 在对话里给出真实 URL；
 2. 用一两句话说明用户要确认什么：列映射、目标市场、分数门槛、最多再试次数、达标是否自动入队；
@@ -95,7 +85,7 @@ setup 结果接受 `action`（`confirm` 或 `skip`），以及可选的 `thresho
 python -m shelfcheck skip-setup --workspace <workspace> --reason "用户明确跳过"
 ```
 
-未指定的项使用默认值：门槛 70、最多再试 2 次、达标自动入队。**但列映射或表格本身不清楚时仍要停下来问，不能盲跑。**
+未指定的项使用默认值：门槛 70、最多再试 2 次、达标自动入队。**列映射或表格本身不清楚时询问用户。**
 
 页面提交后应用：
 
@@ -324,10 +314,6 @@ PYTHON=/tmp/shelfcheck-venv/bin/python scripts/selfcheck.sh
 `scripts/selfcheck.sh` 只是调用上面的现有单元测试，不包含另一套用例，也不联网安装依赖；测试数量以当次输出为准。
 
 排查时先看 `progress` 每行的 `last_error` 和 `step`。能从失败步骤恢复就用 `resume`，不要重跑已经完成的竞品、词源或整批；如果某行内容确实要重做，用 `rerun --rows ... --from-step ...` 只重置指定行。
-
-## 与其他能力的边界
-
-本 skill 只做 SKU 表的筛词、合规检查、程序打分、人工确认和导出。用户如果要的是站内搜索优化、Qdrant 召回，或旧的管理后台/网站部署，明确说明这些不属于本 skill，不要用 Shelfcheck 的命令假装能完成。
 
 ## 参考文件
 
