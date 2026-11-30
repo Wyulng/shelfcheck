@@ -221,6 +221,8 @@ LICENSE
 .gitignore
 requirements.txt
 SKILL.md                      助手使用说明
+agent.md                      助手说明（供模型读取）
+CLAUDE.md                     与 agent.md 完全相同
 backend/
   services/
     rule_manager.py           词表规则
