@@ -45,7 +45,7 @@ Windows 激活虚拟环境用 `.venv\Scripts\activate`。后面的命令都在�
 ```bash
 python -m shelfcheck init \
   --file /绝对路径/sku.xlsx \
-  --workspace /绝对路径/shelfcheck-runs/20261130-1 \
+  --workspace /绝对路径/.shelfcheck-runs/20261130-1 \
   --threshold 70 --max-retries 2 \
   --open-setup
 ```
@@ -64,7 +64,7 @@ python -m shelfcheck init \
 `--open-setup` 会准备并打开本机确认页。也可以稍后单独执行：
 
 ```bash
-python -m shelfcheck setup-page --workspace /绝对路径/shelfcheck-runs/20261130-1
+python -m shelfcheck setup-page --workspace /绝对路径/.shelfcheck-runs/20261130-1
 ```
 
 确认页只绑定 `127.0.0.1`，默认从 `5050` 开始找空闲端口。命令会在 `page.url` 返回真实地址。确认页收集列映射、目标市场、分数门槛、最多重试次数和是否自动入队；用户提交后执行：
@@ -231,6 +231,15 @@ requirements.txt
 SKILL.md                      助手使用说明
 agent.md                      助手说明（供模型读取）
 CLAUDE.md                     与 agent.md 完全相同
+references/
+  command-reference.md        命令与参数速查
+  compliance-rules.md         合规规则、EPR 格式与市场覆盖
+  batch-workflow.md           大批量处理指引
+scripts/
+  selfcheck.sh                现有单元测试的薄封装
+assets/
+  setup.confirmed.example.json
+  review.confirmed.example.json
 backend/
   services/
     rule_manager.py           词表规则
