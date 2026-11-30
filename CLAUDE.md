@@ -1,6 +1,6 @@
-# Shelfcheck 助手说明
+# Shelfcheck 说明
 
-本文写给正在使用 Shelfcheck 插件的模型或助手。Shelfcheck 在本地运行，把一张 SKU 表逐行处理成可导出的标题和标签：查竞品、查外部词源、按目标市场规则筛词、检查上架信息、由插件程序打分；需要人决定时打开本机确认页，最后导出带时间戳的表格。只支持 `DE`、`FR`、`NL`、`UK`、`IT`、`ES`。
+本文写给正在使用 Shelfcheck 插件的模型。Shelfcheck 把一张 SKU 表逐行处理成可导出的标题和标签：查竞品、查外部词源、按目标市场规则筛词、检查上架信息、由插件程序打分；需要人决定时打开本机确认页，最后导出带时间戳的表格。支持 `DE`、`FR`、`NL`、`UK`、`IT`、`ES`。
 
 本文内容以仓库根目录的 `SKILL.md` 为准；只读到这一份时，也能按下面的流程完成主流程。命令参数的完整列表在 `references/command-reference.md`，合规细则在 `references/compliance-rules.md`。
 
@@ -17,7 +17,6 @@
 以下情况不要启动整批流程：
 
 - 用户只是问“CE 原文是什么”“德国包装法有什么要求”这类知识问题。直接回答，或查阅 `references/compliance-rules.md`。
-- 用户要的是站内搜索优化、Qdrant 召回，或旧管理后台/网站部署。这些不属于本 skill。
 - 没有 SKU 表、也不需要导出结果时，不要为了走流程而建批次。
 
 ## 先装依赖
@@ -302,10 +301,6 @@ PYTHON=/tmp/shelfcheck-venv/bin/python scripts/selfcheck.sh
 `scripts/selfcheck.sh` 只是调用现有单元测试，不包含另一套用例，也不联网安装依赖；测试数量以当次输出为准。
 
 排查时先看 `progress` 每行的 `last_error` 和 `step`。能从失败步骤恢复就用 `resume`，不要重跑已经完成的竞品、词源或整批；如果某行内容确实要重做，用 `rerun --rows ... --from-step ...` 只重置指定行。
-
-## 与其他能力的边界
-
-本 skill 只做 SKU 表的筛词、合规检查、程序打分、人工确认和导出。用户如果要的是站内搜索优化、Qdrant 召回，或旧的管理后台/网站部署，明确说明这些不属于本 skill，不要用 Shelfcheck 的命令假装能完成。
 
 ## 确认页约定
 
