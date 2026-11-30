@@ -1,15 +1,15 @@
 # Shelfcheck
 
-**Local-first SKU compliance pre-check for cross-border e-commerce — Excel/CSV in, audited export out.**
+**SKU compliance pre-check for cross-border e-commerce — Excel/CSV in, audited export out.**
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue?logo=python)](https://www.python.org/)
 [![Dependencies](https://img.shields.io/badge/dependencies-filelock%20%7C%20openpyxl-lightgrey)]()
 [![License](https://img.shields.io/badge/license-see%20LICENSE-green)](LICENSE)
 
-Shelfcheck is a local-only CLI skill that screens marketplace SKU spreadsheets for banned terms, validates listing compliance fields, applies a fixed scoring rubric, and exports an audited file after human confirmation. It is built for **DE / FR / UK** marketplace pre-checks and runs entirely on your machine — no cloud service, no vector database, no persistent server.
+Shelfcheck is a local-only CLI skill that screens marketplace SKU spreadsheets for banned terms, validates listing compliance fields, applies a fixed scoring rubric, and exports an audited file after human confirmation. It is built for **DE / FR / UK** marketplace pre-checks.
 
 > [!IMPORTANT]
-> Shelfcheck performs **pre-checks**, not certification. Hard-rule failures cannot be waived by score, human approval, or skip. See [Rules & Safety](#rules--safety).
+> Shelfcheck performs **pre-checks**, not certification.
 
 **Contents:** [Quick Start](#quick-start) · [Workflow](#workflow) · [Commands](#commands) · [Rules & Safety](#rules--safety) · [Testing](#testing) · [Project Structure](#project-structure)
 
@@ -100,18 +100,6 @@ Every command outputs a single JSON object. On failure, inspect `ok`, `code`, `e
 
 </details>
 
-## Rules & Safety
-
-Shelfcheck is designed around one principle: **hard rules are not negotiable.**
-
-- **Rule locations.** Term rules live in `backend/services/rule_manager.py`; listing-field rules live in `backend/services/listing_compliance.py`. The skill reads these rules and does not maintain a second rule set.
-- **Market coverage is honest.** `ES`, `IT`, and `NL` have no term-rule files. Results are explicitly labeled **“this market has no rule file — rule miss only”**; a rule miss is never reported as “passed rule review.”
-- **Human edits do not bypass checks.** After manual changes, the row is re-screened, re-checked, and re-scored. Hard-rule failures cannot be overridden by human approval or skip.
-- **Local-only by default.** Pages, state, and caches are written only to the local workspace. State files use `filelock` to prevent concurrent corruption.
-- **Confirmation page accepts only local JSON POSTs** with a one-time token and an exact `Origin` match (`http://127.0.0.1:<port>`). Cross-site simple requests are rejected.
-- **Export neutralizes formula injection** — text starting with `=`, `+`, `-`, or `@` is written as plain text.
-- **Banned terms cannot enter any export path**, regardless of score, retry, skip, or manual approval.
-
 ## Testing
 
 ```bash
@@ -151,22 +139,22 @@ shelfcheck/
 
 # Shelfcheck
 
-**本地优先的跨境电商 SKU 合规预处理工具 — 输入 Excel/CSV，输出经审计的导出文件。**
+**跨境电商 SKU 合规预处理工具 — 输入 Excel/CSV，输出经审计的导出文件。**
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue?logo=python)](https://www.python.org/)
 [![Dependencies](https://img.shields.io/badge/dependencies-filelock%20%7C%20openpyxl-lightgrey)]()
 [![License](https://img.shields.io/badge/license-see%20LICENSE-green)](LICENSE)
 
-Shelfcheck 是一个仅在本地运行的命令行 Skill，用于对电商 SKU 表格做禁词筛查、上架信息合规校验、固定 rubric 打分，并在人工确认后导出带审计信息的文件。它面向 **DE / FR / UK** 市场的合规预处理，完全在你自己的机器上运行——不依赖云服务、向量数据库或常驻服务。
+Shelfcheck 是一个命令行 Skill，用于对电商 SKU 表格做禁词筛查、上架信息合规校验、固定 rubric 打分，并在人工确认后导出带审计信息的文件。主要面向 **DE / FR / UK** 市场的合规预处理。
 
 > [!IMPORTANT]
-> Shelfcheck 做的是**预处理检查**，不是合规认证。硬规则的失败不能被分数、人工批准或跳过所覆盖。详见 [规则与安全](#规则与安全)。
+> Shelfcheck 做的是**预处理检查**，不是合规认证。
 
 **目录：** [快速开始](#快速开始) · [工作流](#工作流) · [命令](#命令) · [规则与安全](#规则与安全) · [测试](#测试) · [项目结构](#项目结构)
 
 ## 快速开始
 
-**环境要求：** Python 3.10+、`filelock`、`openpyxl`，仅此而已。
+**环境要求：** Python 3.10+、`filelock`、`openpyxl`。
 
 ```bash
 git clone https://github.com/Wyulng/shelfcheck.git
@@ -191,7 +179,7 @@ python -m shelfcheck apply-confirmation --workspace /absolute/path/to/.shelfchec
 python -m shelfcheck run --workspace /absolute/path/to/.shelfcheck-runs/batch-1
 ```
 
-当需要竞品参考、草稿生成、人工确认或导出时，`run` 会停止并返回一个 `next` 动作。它不会替你写标题，也不会自动批准任何行。
+当需要竞品参考、草稿生成、人工确认或导出时，`run` 会停止并返回一个 `next` 动作。
 
 若表格列名与预期不符，可手动映射：
 
@@ -250,18 +238,6 @@ python -m shelfcheck rerun  --workspace <WS> --rows 2,5 --from-step draft
 | `resume` | 从记录的失败步骤继续 |
 
 </details>
-
-## 规则与安全
-
-Shelfcheck 的设计围绕一个原则：**硬规则不可协商。**
-
-- **规则位置。** 词表规则位于 `backend/services/rule_manager.py`；上架字段规则位于 `backend/services/listing_compliance.py`。Skill 读取这些规则，不维护第二套规则。
-- **市场覆盖是诚实的。** `ES`、`IT`、`NL` 没有词表规则文件。结果会明确标注为 **“该市场无规则文件——仅为规则未命中”**；规则未命中永远不会被报告为“已通过规则审查”。
-- **人工修改不绕过检查。** 手动修改后，该行会重新筛词、重新检查、重新打分。硬规则失败不能被人工批准或跳过覆盖。
-- **默认仅本地。** 页面、状态和缓存只写入本地工作区。状态文件使用 `filelock` 防止并发损坏。
-- **确认页仅接受本地 JSON POST**，要求一次性 token 且 `Origin` 精确匹配（`http://127.0.0.1:<port>`）。跨站简单请求会被拒绝。
-- **导出中和公式注入**——以 `=`、`+`、`-`、`@` 开头的文本按纯文本写入。
-- **禁词无法进入任何导出路径**，无论分数、重试、跳过还是人工批准。
 
 ## 测试
 
