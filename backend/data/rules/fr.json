@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "country": "FR",
+  "rules": [
+    {
+      "id": "fr_warning_alcohol",
+      "rule_id": "fr_warning_alcohol",
+      "word": "alcool",
+      "classification": "warning_required",
+      "countries": [
+        "FR"
+      ],
+      "severity": "high",
+      "regulatory_text": "Code de la santé publique, article L3323-4 : Toute publicité en faveur de boissons alcooliques … doit être assortie d’un message de caractère sanitaire précisant que l’abus d’alcool est dangereux pour la santé.",
+      "regulatory_source": "https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000006688013",
+      "required_warning": "L'ABUS D'ALCOOL EST DANGEREUX POUR LA SANTÉ. À CONSOMMER AVEC MODÉRATION.",
+      "categories": [
+        "mandatory_warning",
+        "alcohol"
+      ],
+      "added_by": "seed",
+      "added_at": "2026-11-26T00:00:00+00:00"
+    }
+  ],
+  "safe": [
+    "model",
+    "fashion nova",
+    "modern",
+    "tendances mode",
+    "mode automne",
+    "automne",
+    "theory",
+    "styleseat",
+    "style",
+    "stylewe",
+    "tendances mode automne",
+    "tendances",
+    "modec",
+    "femme",
+    "tements",
+    "fashion",
+    "jeans"
+  ]
+}

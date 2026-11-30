@@ -1,0 +1,27 @@
+{
+  "schema_version": 3,
+  "country": "UK",
+  "rules": [
+    {
+      "id": "uk_manual_makerspace",
+      "rule_id": "uk_manual_makerspace",
+      "word": "makerspace",
+      "classification": "prohibited",
+      "countries": [
+        "UK"
+      ],
+      "severity": "high",
+      "regulatory_text": null,
+      "regulatory_source": "manual review rejection; no regulatory citation recorded",
+      "categories": [
+        "manual_rejection"
+      ],
+      "added_by": "seed",
+      "added_at": "2026-11-26T00:00:00+00:00"
+    }
+  ],
+  "safe": [
+    "inspo",
+    "linen shirt"
+  ]
+}

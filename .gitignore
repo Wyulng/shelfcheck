@@ -1,0 +1,38 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Plugin runtime state and cache
+.shelfcheck/
+.shelfcheck-runs/
+.shelfcheck-cache/
+*.lock
+
+# Test and editor residue
+tests/tmp/
+tests/temp/
+.coverage.*
+.mypy_cache/
+.ruff_cache/
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

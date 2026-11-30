@@ -1,0 +1,3 @@
+# Shelfcheck 轻量插件依赖。
+filelock>=3.13
+openpyxl>=3.1

@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "version": "2026-11-26",
+  "requirements": [
+    {
+      "id": "lucid_packaging_registration",
+      "field": "lucid_packaging_registration_number",
+      "countries": [
+        "DE"
+      ],
+      "severity": "blocking",
+      "label": "LUCID packaging registration number",
+      "reason": "Selling to Germany requires a LUCID packaging registration number.",
+      "validation": "lucid_registration",
+      "regulatory_text": "Verpackungsgesetz (VerpackG), § 9: Hersteller und Erstinverkehrbringer von Verpackungen müssen sich vor dem Inverkehrbringen bei der Zentralen Stelle Verpackungsregister (LUCID) registrieren lassen.",
+      "regulatory_source": "https://www.verpackungsregister.org/"
+    },
+    {
+      "id": "fr_epr_syderep",
+      "field": "epr_syderep_number",
+      "countries": [
+        "FR"
+      ],
+      "severity": "blocking",
+      "label": "EPR / SYDEREP registration number",
+      "reason": "Selling to France requires an EPR/SYDEREP registration number.",
+      "validation": "syderep_idu",
+      "regulatory_text": "Code de l'environnement, article L541-10-13: les producteurs soumis à une filière de responsabilité élargie du producteur déclarent leur activité et obtiennent un identifiant unique (IDU) auprès de l'ADEME (SYDEREP). Depuis le 2022-01-01, chaque producteur doit détenir un IDU par filière REP; un IDU correspond à une seule filière.",
+      "regulatory_source": "https://www.syderep.ademe.fr/ ; https://filieres-rep.ademe.fr/identifiant-unique ; https://data.ademe.fr/datasets/rep-producteurs-idu"
+    },
+    {
+      "id": "responsible_person",
+      "field": "responsible_person",
+      "countries": [
+        "DE",
+        "FR",
+        "NL",
+        "UK",
+        "IT",
+        "ES"
+      ],
+      "severity": "blocking",
+      "label": "Responsible person",
+      "reason": "The listing must identify the responsible person for the target market.",
+      "validation": "non_empty",
+      "regulatory_text": "Regulation (EU) 2023/988 (GPSR), Article 16(1): A product shall not be placed on the market unless there is an economic operator established in the Union who is responsible for that product. UK: a UK-established responsible person must be identified where UK product safety rules require one.",
+      "regulatory_source": "https://eur-lex.europa.eu/eli/reg/2023/988/oj"
+    },
+    {
+      "id": "batch_traceability",
+      "field": "batch_traceability",
+      "countries": [
+        "DE",
+        "FR",
+        "NL",
+        "UK",
+        "IT",
+        "ES"
+      ],
+      "severity": "blocking",
+      "label": "Batch / traceability information",
+      "reason": "The listing must include the required batch or traceability information.",
+      "validation": "non_empty",
+      "regulatory_text": "Regulation (EU) 2023/988 (GPSR), Article 18: economic operators must ensure that products can be identified and traced; relevant batch, lot, or serial information must be available.",
+      "regulatory_source": "https://eur-lex.europa.eu/eli/reg/2023/988/oj"
+    },
+    {
+      "id": "customs_hs_code",
+      "field": "hs_code",
+      "countries": [
+        "DE",
+        "FR",
+        "NL",
+        "UK",
+        "IT",
+        "ES"
+      ],
+      "severity": "blocking",
+      "label": "Customs HS code",
+      "reason": "The listing must include a valid customs HS code.",
+      "validation": "hs_code",
+      "regulatory_text": "Council Regulation (EEC) No 2658/87 on the tariff and statistical nomenclature and on the Common Customs Tariff establishes the Combined Nomenclature used to classify goods.",
+      "regulatory_source": "https://taxation-customs.ec.europa.eu/customs-4/calculation-customs-duties/customs-tariff/combined-nomenclature_en"
+    }
+  ],
+  "prescribed_texts": [
+    {
+      "id": "eu_ce_declaration",
+      "scheme": "CE",
+      "country_group": "EU",
+      "countries": [
+        "DE",
+        "FR",
+        "NL",
+        "IT",
+        "ES"
+      ],
+      "product_types": [
+        "toy",
+        "electronics",
+        "ppe"
+      ],
+      "field": "ce_declaration",
+      "label": "EU Declaration of Conformity",
+      "text": "EU DECLARATION OF CONFORMITY\n\nThis declaration of conformity is issued under the sole responsibility of the manufacturer.\n\nThe object of the declaration described above is in conformity with the relevant Union harmonisation legislation.\n\nThe CE marking has been affixed in accordance with the applicable Union harmonisation legislation.",
+      "source": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32008D0768"
+    },
+    {
+      "id": "uk_ukca_declaration",
+      "scheme": "UKCA",
+      "country_group": "UK",
+      "countries": [
+        "UK"
+      ],
+      "product_types": [
+        "toy",
+        "electronics",
+        "ppe"
+      ],
+      "field": "ukca_declaration",
+      "label": "UK Declaration of Conformity",
+      "text": "UK DECLARATION OF CONFORMITY\n\nThis declaration of conformity is issued under the sole responsibility of the manufacturer.\n\nThe object of the declaration described above is in conformity with the relevant UK legislation.\n\nThe UKCA marking has been affixed in accordance with the applicable UK legislation.",
+      "source": "https://www.gov.uk/guidance/ukca-marking-conformity-assessment-and-declaration-of-conformity"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "country": "DE",
+  "rules": [
+    {
+      "id": "de_age_alcohol",
+      "rule_id": "de_age_alcohol",
+      "word": "alkohol",
+      "classification": "age_restricted",
+      "countries": [
+        "DE"
+      ],
+      "severity": "high",
+      "regulatory_text": "Jugendschutzgesetz (JuSchG), § 9 Abs. 1: In Gaststätten, Verkaufsstellen oder sonst in der Öffentlichkeit dürfen Bier, Wein, weinähnliche Getränke oder Schaumwein … an Kinder und Jugendliche unter 16 Jahren … nicht abgegeben werden.",
+      "regulatory_source": "https://www.gesetze-im-internet.de/juschg/__9.html",
+      "categories": [
+        "age_restriction",
+        "alcohol"
+      ],
+      "added_by": "seed",
+      "added_at": "2026-11-26T00:00:00+00:00"
+    }
+  ],
+  "safe": [
+    {
+      "word": "lyrics"
+    },
+    {
+      "word": "summer"
+    },
+    {
+      "word": "makerspace"
+    },
+    {
+      "word": "insurance"
+    },
+    {
+      "word": "stilts"
+    },
+    {
+      "word": "pulis"
+    },
+    {
+      "word": "games"
+    },
+    {
+      "word": "outfitters"
+    },
+    {
+      "word": "spring"
+    },
+    {
+      "word": "modern"
+    },
+    {
+      "word": "model"
+    },
+    {
+      "word": "stile"
+    },
+    {
+      "word": "modec"
+    },
+    {
+      "word": "stiletto"
+    },
+    {
+      "word": "fashionphile"
+    },
+    {
+      "word": "fashion trends"
+    },
+    {
+      "word": "kledingkast"
+    },
+    {
+      "word": "design"
+    },
+    {
+      "word": "crossbody bag"
+    }
+  ]
+}
